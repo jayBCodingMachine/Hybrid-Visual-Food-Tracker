@@ -1,12 +1,20 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View, SafeAreaView } from 'react-native';
+import { DatabaseProvider } from '@nozbe/watermelondb/DatabaseProvider';
+import { database } from './src/database';
+import Search from './src/components/Search';
+import Component from './src/database/model/Component';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <DatabaseProvider database={database}>
+      <SafeAreaView style={styles.container}>
+        <View style={styles.content}>
+          <Search onSelect={(item: Component) => console.log('Selected:', item.name)} />
+        </View>
+        <StatusBar style="auto" />
+      </SafeAreaView>
+    </DatabaseProvider>
   );
 }
 
@@ -14,7 +22,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
+  content: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    marginTop: 50,
+  }
 });
